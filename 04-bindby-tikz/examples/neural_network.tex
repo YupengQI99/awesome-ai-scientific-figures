@@ -1,0 +1,57 @@
+\documentclass[border=10pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{positioning, arrows.meta, calc}
+
+\begin{document}
+\begin{tikzpicture}[
+    layer/.style={draw, rounded corners=4pt, minimum width=2.2cm, minimum height=1cm,
+                  font=\small\bfseries, text=white, align=center},
+    input/.style={layer, fill={rgb,255:red,33;green,150;blue,243}},
+    conv/.style={layer, fill={rgb,255:red,255;green,152;blue,0}},
+    pool/.style={layer, fill={rgb,255:red,76;green,175;blue,80}, minimum width=1.6cm},
+    fc/.style={layer, fill={rgb,255:red,156;green,39;blue,176}},
+    output/.style={layer, fill={rgb,255:red,244;green,67;blue,54}},
+    arr/.style={-{Stealth[length=6pt]}, thick, gray!70},
+    dim/.style={font=\scriptsize\ttfamily, text=gray},
+    >=Stealth
+]
+
+% Input
+\node[input] (in) {Input};
+\node[dim, below=2pt of in] {224$\times$224$\times$3};
+
+% Conv1
+\node[conv, right=1.2cm of in] (c1) {Conv2D\\64};
+\node[dim, below=2pt of c1] {112$\times$112};
+
+% Conv2
+\node[conv, right=1.2cm of c1] (c2) {Conv2D\\128};
+\node[dim, below=2pt of c2] {56$\times$56};
+
+% Conv3
+\node[conv, right=1.2cm of c2] (c3) {Conv2D\\256};
+\node[dim, below=2pt of c3] {28$\times$28};
+
+% FC1
+\node[fc, right=1.2cm of c3] (f1) {FC\\512};
+\node[dim, below=2pt of f1] {+ Dropout};
+
+% FC2
+\node[fc, right=1.2cm of f1] (f2) {FC\\256};
+
+% Output
+\node[output, right=1.2cm of f2] (out) {Softmax\\10};
+
+% Arrows
+\draw[arr] (in) -- (c1);
+\draw[arr] (c1) -- (c2);
+\draw[arr] (c2) -- (c3);
+\draw[arr] (c3) -- (f1);
+\draw[arr] (f1) -- (f2);
+\draw[arr] (f2) -- (out);
+
+% Title
+\node[above=0.8cm of c2, font=\large\bfseries] {CNN Classification Network};
+
+\end{tikzpicture}
+\end{document}

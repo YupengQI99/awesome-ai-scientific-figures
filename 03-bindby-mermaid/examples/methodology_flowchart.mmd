@@ -1,0 +1,26 @@
+graph TD
+    A([Start]) --> B[Data Collection]
+    B --> C[Preprocessing]
+    C --> D[Feature Engineering]
+    D --> E[Train/Test Split]
+    E --> F[Model Training]
+    F --> G[Hyperparameter Tuning]
+    G --> H[Model Evaluation]
+    H --> I{Accuracy > 90%?}
+    I -->|Yes| J[Select Best Model]
+    J --> K[Ablation Study]
+    K --> L([Deploy & Report])
+    I -->|No| D
+
+    style A fill:#E3F2FD,stroke:#1565C0,color:#1565C0
+    style L fill:#E8F5E9,stroke:#2E7D32,color:#2E7D32
+    style I fill:#FFF8E1,stroke:#F9A825,color:#F57F17
+    style B fill:#F5F5F5,stroke:#616161
+    style C fill:#F5F5F5,stroke:#616161
+    style D fill:#F5F5F5,stroke:#616161
+    style E fill:#F5F5F5,stroke:#616161
+    style F fill:#FFF3E0,stroke:#E65100
+    style G fill:#FFF3E0,stroke:#E65100
+    style H fill:#FFF3E0,stroke:#E65100
+    style J fill:#E8F5E9,stroke:#2E7D32
+    style K fill:#E8F5E9,stroke:#2E7D32

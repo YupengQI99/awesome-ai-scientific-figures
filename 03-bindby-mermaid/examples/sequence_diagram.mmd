@@ -1,0 +1,25 @@
+sequenceDiagram
+    participant U as User
+    participant API as API Server
+    participant PP as Preprocessor
+    participant M as ML Model
+    participant DB as Database
+
+    U->>API: POST /predict (input data)
+    activate API
+    API->>PP: Validate & preprocess
+    activate PP
+    PP-->>API: Cleaned features
+    deactivate PP
+    API->>M: Run inference
+    activate M
+    M-->>API: Prediction result
+    deactivate M
+    API->>DB: Log prediction
+    activate DB
+    DB-->>API: Confirmed
+    deactivate DB
+    API-->>U: 200 OK (prediction + confidence)
+    deactivate API
+
+    Note over U,DB: Typical latency: 50-200ms
